@@ -2841,7 +2841,7 @@ function dayRowClick(dateStr, type) {
 
   let content = '';
 
-  if (type === 'A' || type === 'B' || type === 'C') {
+  if (type === 'A' || type === 'B' || type === 'C' || type === 'D') {
     const s = type === 'A' ? SESSION_A : type === 'C' ? SESSION_C : type === 'D' ? SESSION_D : SESSION_B;
     const exHTML = s.exercises.map(ex => {
       const baseline = ex.suggested !== null ? getBaseline(ex.id, ex.suggested) : null;
@@ -2871,7 +2871,7 @@ function dayRowClick(dateStr, type) {
     const jiveBanner = '';
 
     content = `
-      <div style="display:inline-block;background:${type==='A'?'rgba(201,168,76,0.15)':type==='C'?'rgba(76,175,122,0.15)':'rgba(76,127,201,0.15)'};border:1px solid ${type==='A'?'rgba(201,168,76,0.4)':type==='C'?'rgba(76,175,122,0.4)':'rgba(76,127,201,0.4)'};border-radius:20px;padding:3px 12px;font-family:'Courier New',Courier,monospace;font-size:14px;color:${type==='A'?'var(--gold)':type==='C'?'var(--success)':'var(--accent)'};margin-bottom:14px;letter-spacing:1px">SESSION ${type}</div>
+      <div style="display:inline-block;background:${type==='A'?'rgba(201,168,76,0.15)':type==='C'?'rgba(76,175,122,0.15)':type==='D'?'rgba(201,76,154,0.15)':'rgba(76,127,201,0.15)'};border:1px solid ${type==='A'?'rgba(201,168,76,0.4)':type==='C'?'rgba(76,175,122,0.4)':type==='D'?'rgba(201,76,154,0.4)':'rgba(76,127,201,0.4)'};border-radius:20px;padding:3px 12px;font-family:'Courier New',Courier,monospace;font-size:14px;color:${type==='A'?'var(--gold)':type==='C'?'var(--success)':type==='D'?'#c94c9a':'var(--accent)'};margin-bottom:14px;letter-spacing:1px">SESSION ${type}</div>
       <div style="font-family:Georgia,'Times New Roman',serif;font-size:18px;margin-bottom:16px">${s.name}</div>
       
       ${s.cardio ? `<div style="background:var(--surface2);border-radius:10px;padding:14px;margin-bottom:14px">
